@@ -10,10 +10,8 @@ def friends2Teams(df,friends):
     return df
 
 
-def friendFinder(teams_DF,schedule_DF,date):
+def friendFinder(teams_DF,schedule_DF):
     df = pd.DataFrame()
-    # Filter By Date
-    schedule_DF = schedule_DF[schedule_DF['DATE'] == date]
     # schedule_DF.drop_duplicates(inplace=True)
 
     # Get all rows that contain teams of interest
@@ -61,7 +59,7 @@ def friendFinder(teams_DF,schedule_DF,date):
         #df['COURT'] = df['COURT'].str.extract(r'(\d+)') ## previous data included address
         #df.rename(columns={'COURT':'COURT'},inplace=True)
         df.drop(columns=['DATE'],inplace=True)
-
+        
 
     return df
 

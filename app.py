@@ -6,7 +6,7 @@ from filter_friend_finder import friendFinder, friends2Teams
 SCHEDULE_FILE = './data/2026_fall/schedule.csv'
 TEAM_FILE = './data/2026_fall/team_players.csv'
 
-st.title("Locate Your Friends :heart: \n I miss u jr, emry, tommy, vinh, & kristine")
+st.title("Locate Your Friends @ DIVA")
 st.set_page_config(
     page_title="Locate Your Friends",
     page_icon='👬'
@@ -22,21 +22,20 @@ def load(SCHEDULE_FILE,TEAM_FILE):
     schedule_df['TIME'] = pd.to_datetime(schedule_df['TIME'], format= '%I:%M %p').dt.time
     schedule_df["DATE"] = pd.to_datetime(schedule_df["DATE"], format="%b %d %y").dt.strftime("%m-%d-%Y")
         # Player-Team Data
-    column_names = ['PLAYER','DIVISION','FULL NAME','TEAM','TEAM NUMBER','TEAM NAME']
-    players_df = pd.read_csv(TEAM_FILE, names = column_names, skiprows=1,dtype=str)
+    players_df = pd.read_csv(TEAM_FILE, usecols= ['PLAYER','DIVISION','TEAM'],dtype=str)
     return players_df, schedule_df
 
 players_df, schedule_df = load(SCHEDULE_FILE,TEAM_FILE)
 ### Drop Downs
     # Date Dropdowns
-date_options = schedule_df['DATE'].unique().tolist()
+date_options = sorted(schedule_df['DATE'].unique().tolist())
 selected_date = st.selectbox(
     'Date',
     options=date_options,
-    index=6
+    index=9
 )
     # Player Dropdown
-players_options = players_df['PLAYER'].unique().tolist()
+players_options = sorted(players_df['PLAYER'].unique().tolist())
 selected_players = players_options
 selected_players = st.multiselect(
     "Players",
@@ -46,7 +45,7 @@ selected_players = st.multiselect(
     default=["Mike Clancy","Marley Anderson","Megan Silavongsa","Kevin Dinh", "TonyTam Dinh", "Mark Le","Jet Li Thach","Kevin Vu","England Nguyen","Reagan Phonsa","Kayu Southichark","Travis Visounnaraj","Pete Visounnaraj","Olivia Cunningham"]
 ) #
 
-filtered_search = friendFinder(friends2Teams(players_df,selected_players),schedule_df,selected_date)
+filtered_search = friendFinder(friends2Teams(players_df,selected_players),schedule_df.loc[schedule_df['DATE']== selected_date])
 st.write(filtered_search)
 
 
