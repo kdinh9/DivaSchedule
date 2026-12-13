@@ -42,7 +42,7 @@ selected_players = st.multiselect(
     options=players_options,
     max_selections=25,
     accept_new_options=True,
-    default=["Mike Clancy","Marley Anderson","Megan Silavongsa","Kevin Dinh", "TonyTam Dinh", "Mark Le","Jet Li Thach","Kevin Vu","England Nguyen","Reagan Phonsa","Kayu Southichark","Travis Visounnaraj","Pete Visounnaraj","Olivia Cunningham"]
+    default=["Mike Clancy","Marley Anderson","Megan Silavongsa", "TonyTam Dinh", "Mark Le","Jet Li Thach","Kevin Vu","England Nguyen","Reagan Phonsa","Kayu Southichark","Travis Visounnaraj","Pete Visounnaraj","Olivia Cunningham"]
 ) #
 
 filtered_search = friendFinder(friends2Teams(players_df,selected_players),schedule_df.loc[schedule_df['DATE']== selected_date])
