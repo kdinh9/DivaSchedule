@@ -21,7 +21,7 @@ def load(file):
     data = data.sort_values(["Team", "Date"])
     return data
 
-data = load("all_Records.csv")
+data = load("./data/all_Records.csv")
 
 # Filters
   ## filter for weeks that no games are played
